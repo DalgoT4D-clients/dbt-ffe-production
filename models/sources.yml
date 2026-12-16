@@ -1,0 +1,84 @@
+version: 2
+
+sources:
+  - name: salesforce
+    database: postgres
+    schema: staging_salesforce
+    description: Salesforce objects configured in the FFE Salesforce Alumni and Contact connections.
+    quoting:
+      identifier: true
+    tables:
+      - name: account
+        identifier: Account
+        description: Salesforce account records, including organizations and households.
+      - name: account_contact_role
+        identifier: AccountContactRole
+        description: Roles that link contacts to Salesforce accounts.
+      - name: contact
+        identifier: Contact
+        description: Salesforce contact records, including alumni profile and outreach-response fields.
+      - name: contact_history
+        identifier: ContactHistory
+        description: Tracked changes to Salesforce contact fields.
+      - name: donation_program
+        identifier: Donation_Program__c
+        description: FFE Salesforce donation program records.
+      - name: donor_application_mapping
+        identifier: Donor_Application_Mapping__c
+        description: FFE Salesforce links between donors and applications.
+      - name: mentor_mentee_association
+        identifier: Mentor_Mentee_Association__c
+        description: FFE Salesforce associations between mentors and mentees.
+      - name: mentoring_details
+        identifier: Mentoring_Details__c
+        description: FFE Salesforce mentoring detail records.
+      - name: npe01_opp_payment
+        identifier: npe01__OppPayment__c
+        description: Salesforce Nonprofit Success Pack payments associated with opportunities.
+      - name: npe03_recurring_donation
+        identifier: npe03__Recurring_Donation__c
+        description: Salesforce Nonprofit Success Pack recurring donation records.
+      - name: npsp_allocation
+        identifier: npsp__Allocation__c
+        description: Salesforce Nonprofit Success Pack gift allocation records.
+      - name: npsp_general_accounting_unit
+        identifier: npsp__General_Accounting_Unit__c
+        description: Salesforce Nonprofit Success Pack general accounting units used for allocations.
+      - name: npsp_partial_soft_credit
+        identifier: npsp__Partial_Soft_Credit__c
+        description: Salesforce Nonprofit Success Pack records attributing part of a gift to another contact.
+      - name: opportunity
+        identifier: Opportunity
+        description: Salesforce opportunities, including opportunities used to track giving.
+      - name: opportunity_contact_role
+        identifier: OpportunityContactRole
+        description: Roles that link contacts to Salesforce opportunities.
+
+  - name: alumni_calling_list
+    database: postgres
+    schema: staging_alumni
+    description: Worksheets configured in the Team's Calling List - 2026 Google Sheets connection.
+    quoting:
+      identifier: true
+    tables:
+      - name: hethyshi
+        identifier: Hethyshi
+        description: Alumni calling-list worksheet for Hethyshi.
+      - name: priyanka
+        identifier: Priyanka
+        description: Alumni calling-list worksheet for Priyanka.
+      - name: rajeshwari
+        identifier: Rajeshwari
+        description: Alumni calling-list worksheet for Rajeshwari.
+      - name: rizwan
+        identifier: Rizwan
+        description: Alumni calling-list worksheet for Rizwan.
+      - name: sandra
+        identifier: Sandra
+        description: Alumni calling-list worksheet for Sandra.
+      - name: shalini
+        identifier: Shalini
+        description: Alumni calling-list worksheet for Shalini.
+      - name: taniksha
+        identifier: Taniksha
+        description: Alumni calling-list worksheet for Taniksha.
