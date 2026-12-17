@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_alumni_assignments
+    description: >-
+      One row per alumni ID and assigned caller across the seven FFE alumni
+      calling-list worksheets. Blank IDs and repeated rows for the same pair
+      are excluded. Assignments to different callers are preserved.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - alumni_id
+              - assigned_to
+    columns:
+      - name: alumni_id
+        description: The worksheet FFE_UID with surrounding spaces trimmed, kept as text for joins.
+        data_tests:
+          - not_null
+      - name: assigned_to
+        description: The caller name from the source worksheet name.
+        data_tests:
+          - not_null
